@@ -1,4 +1,6 @@
 // Copyright 2026 Lebedev Vladislav
+#ifndef LIB_LINKED_LIST_LINKED_LIST_H_
+#define LIB_LINKED_LIST_LINKED_LIST_H_
 
 #include <cstddef>
 #include <stdexcept>
@@ -8,7 +10,7 @@ struct Node {
     T data_;
     Node* next_;
 
-    Node(const T& val, Node* next = nullptr);
+    explicit Node(const T& val, Node* next = nullptr);
     Node(const Node&) = default;
     Node(Node&&) = default;
 };
@@ -22,12 +24,12 @@ class List {
     Node<T>* tail_;
     size_t size_;
 
-public:
+ public:
     class Iterator {
         Node<T>* ptr_;
 
-    public:
-        Iterator(Node<T>* ptr = nullptr) : ptr_(ptr) {}
+     public:
+        explicit Iterator(Node<T>* ptr = nullptr) : ptr_(ptr) {}
         Iterator(const Iterator&) = default;
         Iterator& operator=(const Iterator&) = default;
 
@@ -78,7 +80,6 @@ public:
         return Iterator(nullptr);
     }
 
-
     List() : head_(nullptr), tail_(nullptr), size_(0) {}
     ~List();
 
@@ -96,7 +97,6 @@ public:
     bool is_empty() const { return size_ == 0; }
     Node<T>* back() { return tail_; }
     Node<T>* front() { return head_; }
-
 };
 
 template <class T>
@@ -227,3 +227,5 @@ Node<T>* List<T>::find(const T& val) {
     }
     return nullptr;
 }
+
+#endif  // LIB_LINKED_LIST_LINKED_LIST_H_

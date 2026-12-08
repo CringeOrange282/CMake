@@ -1,3 +1,5 @@
+// Copyright 2026 Lebedev Vladislav
+
 #include <gtest/gtest.h>
 #include "../lib_linked_list/linked_list.h"
 

@@ -1,5 +1,6 @@
 // Copyright 2026 Lebedev Vladislav
-#pragma once
+#ifndef LIB_DOUBLE_LINKED_LIST_DOUBLE_LINKED_LIST_H_
+#define LIB_DOUBLE_LINKED_LIST_DOUBLE_LINKED_LIST_H_
 
 #include <cstddef>
 #include <stdexcept>
@@ -9,13 +10,16 @@ struct DNode {
     T data_;
     DNode* next_;
     DNode* prev_;
-    DNode(const T& val, DNode* next = nullptr, DNode* prev = nullptr);
+
+    explicit DNode(const T& val, DNode* next = nullptr, DNode* prev = nullptr);
     DNode(const DNode&) = default;
     DNode(DNode&&) = default;
 };
 
 template <class T>
-DNode<T>::DNode(const T& val, DNode* next, DNode* prev) : data_(val), next_(next), prev_(prev) {}
+DNode<T>::DNode(const T& val, DNode* next, DNode* prev)
+    : data_(val), next_(next), prev_(prev) {
+}
 
 template <class T>
 class DList {
@@ -23,12 +27,12 @@ class DList {
     DNode<T>* tail_;
     size_t size_;
 
-public:
+ public:
     class Iterator {
         DNode<T>* ptr_;
 
-    public:
-        Iterator(DNode<T>* ptr = nullptr) : ptr_(ptr) {}
+     public:
+        explicit Iterator(DNode<T>* ptr = nullptr) : ptr_(ptr) {}
         Iterator(const Iterator&) = default;
         Iterator& operator=(const Iterator&) = default;
 
@@ -95,7 +99,6 @@ public:
             --(*this);
             return temp;
         }
-
     };
 
     Iterator begin() {
@@ -105,7 +108,6 @@ public:
     Iterator end() {
         return Iterator(nullptr);
     }
-
 
     DList() : head_(nullptr), tail_(nullptr), size_(0) {}
     ~DList();
@@ -124,7 +126,6 @@ public:
     bool is_empty() const { return size_ == 0; }
     DNode<T>* back() { return tail_; }
     DNode<T>* front() { return head_; }
-
 };
 
 template <class T>
@@ -139,8 +140,7 @@ void DList<T>::push_front(const T& val) {
     DNode<T>* new_node = new DNode<T>(val, head_);
     if (is_empty()) {
         tail_ = new_node;
-    }
-    else {
+    } else {
         head_->prev_ = new_node;
     }
     head_ = new_node;
@@ -152,8 +152,9 @@ void DList<T>::push_back(const T& val) {
     DNode<T>* new_node = new DNode<T>(val, nullptr, tail_);
     if (is_empty()) {
         head_ = new_node;
+    } else {
+        tail_->next_ = new_node;
     }
-    else tail_->next_ = new_node;
     tail_ = new_node;
     ++size_;
 }
@@ -169,8 +170,7 @@ DNode<T> DList<T>::pop_front() {
     head_ = head_->next_;
     if (head_ == nullptr) {
         tail_ = nullptr;
-    }
-    else {
+    } else {
         head_->prev_ = nullptr;
     }
     delete to_del;
@@ -267,3 +267,5 @@ DNode<T>* DList<T>::find(const T& val) {
     }
     return nullptr;
 }
+
+#endif  // LIB_DOUBLE_LINKED_LIST_DOUBLE_LINKED_LIST_H_
