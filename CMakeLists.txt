@@ -13,11 +13,18 @@ include(cmake/function.cmake)         # подхватываем функции,
                                       # для простоты мы объединили наборы команд для создания статической библиотеки
 								      # и для создания исполняемого проекта в отдельные функции
 
-add_subdirectory(lib_stack_on_mass)
-
 add_subdirectory(lib_algorithms) 
 
+add_subdirectory(lib_stack_on_mass)
+
 add_subdirectory(lib_multistack)
+
+add_subdirectory(lib_linked_list)
+
+add_subdirectory(lib_double_linked_list)
+
+add_subdirectory(lib_dsu)
+
 
 add_subdirectory(main)                # подключаем дополнительный CMakeLists.txt из подкаталога с именем main
 
