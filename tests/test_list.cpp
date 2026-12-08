@@ -87,3 +87,62 @@ TEST(ListTest, Find) {
 
     EXPECT_EQ(list.find(999), nullptr);
 }
+
+TEST(ListIterTest, Deref) {
+    List<int> list;
+    list.push_back(10);
+
+    auto it = list.begin();
+    EXPECT_EQ(*it, 10);
+    *it = 50;
+    EXPECT_EQ(list.front()->data_, 50);
+}
+
+TEST(ListIterTest, PrefixInc) {
+    List<int> list;
+    list.push_back(10);
+    list.push_back(20);
+
+    auto it = list.begin();
+    auto& ref = ++it;
+    EXPECT_EQ(*it, 20);
+    EXPECT_EQ(&ref, &it);
+}
+
+TEST(ListIterTest, PostfixInc) {
+    List<int> list;
+    list.push_back(10);
+    list.push_back(20);
+
+    auto it = list.begin();
+    auto old = it++;
+    EXPECT_EQ(*old, 10);
+    EXPECT_EQ(*it, 20);
+}
+
+TEST(ListIterTest, Plus) {
+    List<int> list;
+    list.push_back(10);
+    list.push_back(20);
+    list.push_back(30);
+
+    auto it = list.begin();
+    EXPECT_EQ(*(it + 2), 30);
+    it += 2;
+    EXPECT_EQ(*it, 30);
+}
+
+TEST(ListIterTest, CompareAndAssign) {
+    List<int> list;
+    list.push_back(10);
+    list.push_back(20);
+
+    auto it1 = list.begin();
+    auto it2 = list.begin() + 1;
+    EXPECT_NE(it1, it2);
+
+    it2 = it1;
+    EXPECT_EQ(it1, it2);
+    EXPECT_EQ(list.end(), List<int>::Iterator(nullptr));
+}
+

@@ -23,6 +23,62 @@ class List {
     size_t size_;
 
 public:
+    class Iterator {
+        Node<T>* ptr_;
+
+    public:
+        Iterator(Node<T>* ptr = nullptr) : ptr_(ptr) {}
+        Iterator(const Iterator&) = default;
+        Iterator& operator=(const Iterator&) = default;
+
+        T& operator*() {
+            return ptr_->data_;
+        }
+
+        bool operator==(const Iterator& other) const {
+            return ptr_ == other.ptr_;
+        }
+
+        bool operator!=(const Iterator& other) const {
+            return ptr_ != other.ptr_;
+        }
+
+        Iterator& operator++() {
+            if (ptr_ != nullptr) {
+                ptr_ = ptr_->next_;
+            }
+            return *this;
+        }
+
+        Iterator operator++(int) {
+            Iterator temp = *this;
+            ++(*this);
+            return temp;
+        }
+
+        Iterator& operator+=(size_t n) {
+            for (size_t i = 0; i < n && ptr_ != nullptr; ++i) {
+                ptr_ = ptr_->next_;
+            }
+            return *this;
+        }
+
+        Iterator operator+(size_t n) const {
+            Iterator temp = *this;
+            temp += n;
+            return temp;
+        }
+    };
+
+    Iterator begin() {
+        return Iterator(head_);
+    }
+
+    Iterator end() {
+        return Iterator(nullptr);
+    }
+
+
     List() : head_(nullptr), tail_(nullptr), size_(0) {}
     ~List();
 
@@ -40,6 +96,7 @@ public:
     bool is_empty() const { return size_ == 0; }
     Node<T>* back() { return tail_; }
     Node<T>* front() { return head_; }
+
 };
 
 template <class T>
