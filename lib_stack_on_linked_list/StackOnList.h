@@ -3,14 +3,14 @@
 #define LIB_STACK_ON_LINKED_LIST_STACKONLIST_H_
 
 #include <stdexcept>
-#include "linked_list.h"
+#include "../lib_stack_on_linked_list/StackOnList.h"
 
 template<typename T>
 class StackOnList {
     List<T> _data;
     size_t _size;
 
-public:
+ public:
     explicit StackOnList(size_t size) : _size(size) {}
     StackOnList(const StackOnList& other);
     ~StackOnList() = default;

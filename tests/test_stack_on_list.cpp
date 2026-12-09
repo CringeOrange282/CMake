@@ -1,6 +1,6 @@
 // Copyright 2026 Lebedev Vladislav
 #include <gtest/gtest.h>
-#include "StackOnList.h"
+#include "../lib_Stack_On_Linked_List/StackOnList.h"
 
 TEST(StackOnListTest, IsEmpty) {
     StackOnList<int> stack(5);
@@ -54,11 +54,11 @@ TEST(StackOnListTest, Copy) {
     original.push(10);
     original.push(20);
 
-    StackOnList<int> copy(original);
-    copy.push(30);
+    StackOnList<int> copyed(original);
+    copyed.push(30);
 
     EXPECT_EQ(original.top(), 20);
-    EXPECT_EQ(copy.pop(), 30);
-    EXPECT_EQ(copy.pop(), 20);
-    EXPECT_EQ(copy.pop(), 10);
+    EXPECT_EQ(copyed.pop(), 30);
+    EXPECT_EQ(copyed.pop(), 20);
+    EXPECT_EQ(copyed.pop(), 10);
 }

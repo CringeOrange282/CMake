@@ -1,3 +1,7 @@
+// Copyright 2026 Lebedev Vladislav
+
+#ifndef LIB_LINKED_LIST_LINKED_LIST_H_
+#define LIB_LINKED_LIST_LINKED_LIST_H_
 #pragma once
 #include <stdexcept>
 template <typename T>
@@ -8,8 +12,8 @@ class Queue {
     size_t _front;
     size_t _back;
 
-public:
-    Queue(size_t _size = 1);
+ public:
+    explicit Queue(size_t _size = 1);
     Queue(const Queue& other);
     ~Queue();
 
@@ -27,7 +31,8 @@ Queue<T>::Queue(size_t _size) : _size(_size), _count(0), _front(0), _back(0) {
 }
 
 template <typename T>
-Queue<T>::Queue(const Queue& other): _size(other._size), _count(other._count), _front(0), _back(other._count) {
+Queue<T>::Queue(const Queue& other): _size(other._size),
+_count(other._count), _front(0), _back(other._count) {
     _data = new T[_size];
     for (size_t i = 0; i < _count; i++) {
         size_t circle_id = (other._front + i) % other._size;
@@ -83,3 +88,5 @@ T& Queue<T>::front() {
     }
     return _data[_front];
 }
+
+#endif  // LIB_LINKED_LIST_LINKED_LIST_H_
