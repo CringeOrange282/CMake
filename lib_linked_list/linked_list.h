@@ -80,6 +80,9 @@ class List {
         return Iterator(nullptr);
     }
 
+    Iterator begin() const { return Iterator(head_); }
+    Iterator end() const { return Iterator(nullptr); }
+
     List() : head_(nullptr), tail_(nullptr), size_(0) {}
     ~List();
 

@@ -17,11 +17,17 @@ add_subdirectory(lib_algorithms)
 
 add_subdirectory(lib_stack_on_mass)
 
+add_subdirectory(lib_queue)
+
 add_subdirectory(lib_multistack)
 
 add_subdirectory(lib_linked_list)
 
 add_subdirectory(lib_double_linked_list)
+
+add_subdirectory(lib_stack_on_linked_list)
+
+add_subdirectory(lib_queue_on_linked_list)
 
 add_subdirectory(lib_dsu)
 
