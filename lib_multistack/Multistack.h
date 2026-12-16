@@ -15,8 +15,10 @@ class Multistack {
     size_t count_;
     size_t size_;
     size_t stackCount_;
-public:
-    Multistack(size_t count_stack, size_t size) : count_(0), size_(size), stackCount_(count_stack) {
+
+ public:
+    Multistack(size_t count_stack, size_t size):
+        count_(0), size_(size), stackCount_(count_stack) {
         if (count_stack == 0 || size == 0 || size < count_stack) {
             throw std::invalid_argument("Invalid size or stack count");
         }
@@ -55,8 +57,7 @@ public:
         int shift = 0;
         if (donor != -1) {
             shift = donorSize - 1;
-        }
-        else {
+        } else {
             for (int i = 0; i < static_cast<int>(stackCount_); i++) {
                 if (right_[i] - tops_[i] == 1) {
                     donor = i;
@@ -66,7 +67,6 @@ public:
             }
         }
         if (index > donor) {
-
             for (int i = left_[donor + 1]; i <= tops_[index]; i++) {
                 data_[i - shift] = data_[i];
             }
@@ -78,8 +78,7 @@ public:
             right_[donor] -= shift;
             left_[index] -= shift;
             tops_[index] -= shift;
-        }
-        else if (index < donor) {
+        } else if (index < donor) {
             for (int i = tops_[donor]; i >= left_[index + 1]; i--) {
                 data_[i + shift] = data_[i];
             }
