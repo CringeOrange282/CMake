@@ -65,8 +65,7 @@ class DSU {
 
         if (_rank[root1] < _rank[root2]) {
             _parent[root1] = root2;
-        }
-        else if (_rank[root1] > _rank[root2]) {
+        } else if (_rank[root1] > _rank[root2]) {
             _parent[root2] = root1;
         } else {
             _parent[root2] = root1;
@@ -76,9 +75,11 @@ class DSU {
 
     void print_state() const {
         std::cout << "_parent: ";
-        for (size_t i = 0; i < _size; ++i) std::cout << "[" << _parent[i] << "]";
+        for (size_t i = 0; i < _size; ++i) std::cout << "["
+            << _parent[i] << "]";
         std::cout << "\n_rank:   ";
-        for (size_t i = 0; i < _size; ++i) std::cout << "[" << _rank[i] << "]";
+        for (size_t i = 0; i < _size; ++i) std::cout << "["
+            << _rank[i] << "]";
         std::cout << "\n\n";
     }
 };
